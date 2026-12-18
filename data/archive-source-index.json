@@ -1,8 +1,101 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-17T08:38:41+00:00",
-  "item_count": 5126,
+  "generated_at": "2026-12-18T08:30:59+00:00",
+  "item_count": 5127,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14415",
+      "models": [
+        "SM-S9210",
+        "SM-S921B",
+        "SM-S921D",
+        "SM-S921E",
+        "SM-S921J",
+        "SM-S921Q",
+        "SM-S921U",
+        "SM-S921W"
+      ],
+      "firmware_versions": [
+        "S9210ZHS6DZH3",
+        "S9210ZHS6DZI1",
+        "S921EXXS3CZH2",
+        "S921EXXS3CZI1",
+        "S921QOPS1DZH1",
+        "S921U1UES6DZH3",
+        "S921U1UES6DZI2",
+        "S921USQS6DZH3",
+        "S921USQS6DZI1",
+        "S921WVLS6DZH3",
+        "SC51EOMS1DZH1",
+        "SCG25KDS1DZH1"
+      ],
+      "files": [
+        {
+          "name": "SM-S9210_CHN_16_Opensource_dts.zip",
+          "size": 568661,
+          "sha256": null,
+          "sha1": "e0f2e46058679320ffdd3ae9a99c3da9e55a4d90",
+          "md5": "896b6f845e12e4c83e8813740982c098",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921B_16_Opensource.zip",
+          "size": 612333027,
+          "sha256": null,
+          "sha1": "5d27c3472641110d2f2032a02f191beef566a1c5",
+          "md5": "a2eea87812edd2ce973bcd8746c0cc8f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921D_JPN_16_Opensource_dts.zip",
+          "size": 360749,
+          "sha256": null,
+          "sha1": "c441aaf7f51e68472080dd9c9998cab9d7d6cf98",
+          "md5": "f12161aa991671d783fcb19be9e208e6",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921E_SWA_16_Opensource_dts.zip",
+          "size": 672612,
+          "sha256": null,
+          "sha1": "5a4b113805becdf0de6cb75fd24d4f22e008ade7",
+          "md5": "642bc7b341d6f3c53185b7546df853a6",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921J_JPN_16_Opensource_dts.zip",
+          "size": 361313,
+          "sha256": null,
+          "sha1": "9e135e92945f67ff76ea39e0fcdde2628eebb8c4",
+          "md5": "d78e26e805366f4bfd60688f9e5d627f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921Q_JPN_16_Opensource_dts.zip",
+          "size": 257548,
+          "sha256": null,
+          "sha1": "2ff43c8691cf1bacd4df677c0b7ba82e53a62515",
+          "md5": "d71c3f9058fd3971aa61305ffe4da62f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921U_16_Opensource_S921USQS6DZH3_S921QOPS1DZH1_SC51EOMS1DZH1_SCG25KDS1DZH1_S921EXXS3CZH2_S9210ZHS6DZH3_S921U1UES6DZH3_S921WVLS6DZH3.zip",
+          "size": 174128,
+          "sha256": null,
+          "sha1": "f7f26936f3da3cf3adfbea8ccc3cdf39136fba7e",
+          "md5": "c2e88d2f4b8934bf5f7a7d219c5a4a84",
+          "source": "original"
+        },
+        {
+          "name": "SM-S921U_16_Opensource_S921USQS6DZI1_S9210ZHS6DZI1_S921EXXS3CZI1_S921U1UES6DZI2.zip",
+          "size": 419525,
+          "sha256": null,
+          "sha1": "463a39150b93ead24ef7db4241a1749acdd8eb43",
+          "md5": "1c504bb16020407be92009379389c514",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14414",
       "models": [],

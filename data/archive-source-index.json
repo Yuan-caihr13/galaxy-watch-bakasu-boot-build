@@ -1,8 +1,23 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T08:28:18+00:00",
-  "item_count": 5128,
+  "generated_at": "2026-12-21T09:15:52+00:00",
+  "item_count": 5131,
   "items": [
+    {
+      "archive_item": "samsung-opensource-14420",
+      "models": [],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "18_AV_HawkA_Tizen4.0.zip",
+          "size": 444296301,
+          "sha256": null,
+          "sha1": "c3bf1406e3bd5f1c107951c267bad7e9c923cecf",
+          "md5": "ee1dca5d752b66b5d6e12b154d9fc7bd",
+          "source": "original"
+        }
+      ]
+    },
     {
       "archive_item": "samsung-opensource-14416",
       "models": [
@@ -145169,6 +145184,21 @@
       ]
     },
     {
+      "archive_item": "samsung-opensource-1433",
+      "models": [],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "11_BD_D6x7x00_1013.zip",
+          "size": 775428926,
+          "sha256": null,
+          "sha1": "9d767023055aee8166e32e0e8bdbed9534b9fc9b",
+          "md5": "e027476173cd2707d57b9522c7ad91db",
+          "source": "original"
+        }
+      ]
+    },
+    {
       "archive_item": "samsung-opensource-1407",
       "models": [],
       "firmware_versions": [],
@@ -145358,6 +145388,21 @@
           "sha256": null,
           "sha1": "b7a0189bebf1188b3e47d880f58a5a5e3879871d",
           "md5": "83a7236d3573b1af334c279b978a0dbe",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-916",
+      "models": [],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "GT-I5503_MEA_SEA_Opensource.zip",
+          "size": 191339969,
+          "sha256": null,
+          "sha1": "500bd146295b66ba663dbe3f5c79e17d7eb00817",
+          "md5": "35e9d61528d0a9a146f0650455ea1af4",
           "source": "original"
         }
       ]

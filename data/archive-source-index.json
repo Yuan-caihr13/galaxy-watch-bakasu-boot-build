@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T09:15:52+00:00",
-  "item_count": 5131,
+  "generated_at": "2026-12-22T09:15:11+00:00",
+  "item_count": 5136,
   "items": [
     {
       "archive_item": "samsung-opensource-14420",
@@ -14,6 +14,102 @@
           "sha256": null,
           "sha1": "c3bf1406e3bd5f1c107951c267bad7e9c923cecf",
           "md5": "ee1dca5d752b66b5d6e12b154d9fc7bd",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14419",
+      "models": [
+        "SM-A076B"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-A076B_17_Opensource.zip",
+          "size": 398101379,
+          "sha256": null,
+          "sha1": "ade3fe7d8d73a0c5a4d85e4b67b1bb30c6ac0b81",
+          "md5": "7d84bf794eda5950e28c4ebbf8a3dbe6",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14418",
+      "models": [
+        "SM-A716U",
+        "SM-A716U1",
+        "SM-A716V"
+      ],
+      "firmware_versions": [
+        "A716U1UESBGXB1",
+        "A716U1UEU9GWF7",
+        "A716U1UEUAGWH7",
+        "A716USQSAGWJ1",
+        "A716USQSBGXB1",
+        "A716USQU9GWF7",
+        "A716USQUAGWH1",
+        "A716USQUAGWH6",
+        "A716VSQS9GXB1",
+        "A716VSQU7GWE2",
+        "A716VSQU8GWH2"
+      ],
+      "files": [
+        {
+          "name": "SM-A716U1_NA_13_Opensource_dts.zip",
+          "size": 480734,
+          "sha256": null,
+          "sha1": "e6b7305f63d01d0ff67879821b6f0523f583e1b0",
+          "md5": "ce54666d2d339218de940205a9eb41e2",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716U_13_Opensource.zip",
+          "size": 196163614,
+          "sha256": null,
+          "sha1": "f0251a83353b2894d538d532f296601a63ad0cce",
+          "md5": "a2093643f94871109a9655c7373c578b",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716U_13_Opensource_A716USQSAGWJ1.zip",
+          "size": 1291912,
+          "sha256": null,
+          "sha1": "208399a2eb0d300ba6763f978cd9a4b5d2d4ea88",
+          "md5": "dcab12fabb445b27a56d814dc37289aa",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716U_13_Opensource_A716USQSBGXB1_A716U1UESBGXB1_A716VSQS9GXB1.zip",
+          "size": 1362011,
+          "sha256": null,
+          "sha1": "6ce23c3be17622330901cb6b97fdf667aff882f5",
+          "md5": "480eb9eb3152a30f80381e396365aafe",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716U_13_Opensource_A716USQU9GWF7_A716VSQU7GWE2_A716U1UEU9GWF7_A716USQUAGWH1.zip",
+          "size": 60587,
+          "sha256": null,
+          "sha1": "8f853a1c05bebf19f8e68a44f95d2b9379f5086c",
+          "md5": "161493c6ff604d732316529f85aec6e2",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716U_13_Opensource_A716USQUAGWH6_A716VSQU8GWH2_A716U1UEUAGWH7.zip",
+          "size": 1227869,
+          "sha256": null,
+          "sha1": "8667b8dcb01246d507b15d06fb38011837ddc190",
+          "md5": "424cee81e9bdbcfde17d16eb775a5e80",
+          "source": "original"
+        },
+        {
+          "name": "SM-A716V_NA_13_Opensource_dts.zip",
+          "size": 484004,
+          "sha256": null,
+          "sha1": "11c935d655d1362828b7e8c054c93e1d6daba195",
+          "md5": "22875ff78a0eec6bf8aa51fe15592b74",
           "source": "original"
         }
       ]
@@ -139681,6 +139777,18 @@
       ]
     },
     {
+      "archive_item": "samsung-opensource-7489",
+      "models": [],
+      "firmware_versions": [],
+      "files": []
+    },
+    {
+      "archive_item": "samsung-opensource-7488",
+      "models": [],
+      "firmware_versions": [],
+      "files": []
+    },
+    {
       "archive_item": "samsung-opensource-7486",
       "models": [
         "SM-A810S"
@@ -144933,6 +145041,23 @@
           "sha256": null,
           "sha1": "f350aa4fe9bc747727f3c2ba0ea38888b20679f2",
           "md5": "94a5a6b7a34aa8b4beb7e8aeb62bf103",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-1923",
+      "models": [],
+      "firmware_versions": [
+        "UNXXD6XX0"
+      ],
+      "files": [
+        {
+          "name": "11_UNxxD6xx0.zip",
+          "size": 224221822,
+          "sha256": null,
+          "sha1": "f9976853cca10c9b84687635be76f94f290f499f",
+          "md5": "fedf2a0c34793f61f9ea3c6f12a0c320",
           "source": "original"
         }
       ]

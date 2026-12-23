@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T09:15:11+00:00",
-  "item_count": 5136,
+  "generated_at": "2026-12-23T08:55:05+00:00",
+  "item_count": 5137,
   "items": [
     {
       "archive_item": "samsung-opensource-14420",
@@ -110,6 +110,23 @@
           "sha256": null,
           "sha1": "11c935d655d1362828b7e8c054c93e1d6daba195",
           "md5": "22875ff78a0eec6bf8aa51fe15592b74",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "archive_item": "samsung-opensource-14417",
+      "models": [
+        "SM-A716U"
+      ],
+      "firmware_versions": [],
+      "files": [
+        {
+          "name": "SM-A716U_13_Opensource.zip",
+          "size": 244087603,
+          "sha256": null,
+          "sha1": "939bc16bfd5d156fe883494d8293982858c53719",
+          "md5": "fb089eeac4924d57a11b1a606c17eebd",
           "source": "original"
         }
       ]
@@ -686,6 +703,7 @@
       "firmware_versions": [
         "S9480ZHS4BZIG",
         "S9480ZHS6BZK1",
+        "S9480ZHS6BZL3",
         "S9480ZHU5BZJA"
       ],
       "files": [
@@ -711,6 +729,14 @@
           "sha256": null,
           "sha1": "ab77dd9cf2830d42c953fc94e641791c8f849e47",
           "md5": "8fe9492215eb560290a15cc66c892ca4",
+          "source": "original"
+        },
+        {
+          "name": "SM-S9480V_HKTW_17_Opensource_S9480ZHS6BZL3.zip",
+          "size": 1567243,
+          "sha256": null,
+          "sha1": "0717a4435a78a21f97b304073176bdb38f79613f",
+          "md5": "b82dd235dc8c5454f7bad362c42346d7",
           "source": "original"
         },
         {
@@ -1535,9 +1561,50 @@
     {
       "archive_item": "samsung-opensource-14374",
       "models": [
-        "SM-S948B"
+        "SM-S948B",
+        "SM-S948C",
+        "SM-S948D",
+        "SM-S948J",
+        "SM-S948N",
+        "SM-S948Q",
+        "SM-S948U",
+        "SM-S948U1",
+        "SM-S948W",
+        "SM-S948Z"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "S948BXXS4BZIG",
+        "S948BXXS6BZK1",
+        "S948BXXS7BZL3",
+        "S948BXXU5BZJA",
+        "S948CONS1BZK6",
+        "S948CONU1BZJA",
+        "S948NKSS4BZIG",
+        "S948NKSS6BZK1",
+        "S948NKSS7BZL5",
+        "S948NKSU5BZJB",
+        "S948NKSU6BZK5",
+        "S948QOPS1BZK6",
+        "S948QOPU1BZJC",
+        "S948U1UES4BZIG",
+        "S948U1UES6BZK4",
+        "S948U1UES7BZL5",
+        "S948U1UEU5BZJA",
+        "S948USQS4BZIG",
+        "S948USQS6BZK4",
+        "S948USQS7BZL5",
+        "S948USQU5BZJA",
+        "S948WVLS4BZIG",
+        "S948WVLS6BZK1",
+        "S948WVLS7BZL3",
+        "S948WVLU5BZJA",
+        "S948ZSCS1BZK6",
+        "S948ZSCU1BZJA",
+        "SC53GOMS1BZK6",
+        "SC53GOMU1BZJB",
+        "SCG37KDS1BZK6",
+        "SCG37KDU1BZJA"
+      ],
       "files": [
         {
           "name": "SM-S948B_17_Opensource.zip",
@@ -1545,6 +1612,94 @@
           "sha256": null,
           "sha1": "8e07679da78589e45b31fbce1872292f1c61838e",
           "md5": "62130900854fde6d63c5c74abdf352fe",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948B_17_Opensource_S948BXXS4BZIG_S948NKSS4BZIG_S948U1UES4BZIG_S948USQS4BZIG_S948WVLS4BZIG.zip",
+          "size": 897367,
+          "sha256": null,
+          "sha1": "aeee7c907fea21f8a430863fd4a2a3b89cc3f48c",
+          "md5": "ddfebf62120dae49926348b2d3b56c42",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948B_17_Opensource_S948BXXS6BZK1_S948NKSS6BZK1_S948WVLS6BZK1_S948U1UES6BZK4_S948USQS6BZK4_S948NKSU6BZK5_S948CONS1BZK6_S948QOPS1BZK6_S948ZSCS1BZK6_SC53GOMS1BZK6_SCG37KDS1BZK6.zip",
+          "size": 2213291,
+          "sha256": null,
+          "sha1": "299720a8ac9c12f1c3f0f4e3df2f66a1bbd2b1c7",
+          "md5": "bd118099beadedfa228e35efcc62a6de",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948B_17_Opensource_S948BXXS7BZL3_S948WVLS7BZL3_S948NKSS7BZL5_S948U1UES7BZL5_S948USQS7BZL5.zip",
+          "size": 2541507,
+          "sha256": null,
+          "sha1": "67f45c5b8ca958d3cda41f4dade51fb8fbc6e61a",
+          "md5": "3ed1de17a2ed5959aced6ee0a8cb88e2",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948B_17_Opensource_S948BXXU5BZJA_S948CONU1BZJA_S948U1UEU5BZJA_S948USQU5BZJA_S948WVLU5BZJA_S948ZSCU1BZJA_SCG37KDU1BZJA_S948NKSU5BZJB_SC53GOMU1BZJB_S948QOPU1BZJC.zip",
+          "size": 902788,
+          "sha256": null,
+          "sha1": "752edd4df7300cc608eefe9965d302d10eebd5e6",
+          "md5": "2daa77d78368fa9b861234233fb49eda",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948C_JPN_17_Opensource_dts.zip",
+          "size": 1184641,
+          "sha256": null,
+          "sha1": "5381b0c64131908a5743f42cc1d2e153c9aadaef",
+          "md5": "53242d8e7895a2cf5ca28e1ed9b54178",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948D_JPN_17_Opensource_dts.zip",
+          "size": 1184542,
+          "sha256": null,
+          "sha1": "df5cc01cfc10d8acfde55c12196d11e70b1e3cb4",
+          "md5": "0dd6d6fd984406a9f2da8b6d8687090f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948J_JPN_17_Opensource_dts.zip",
+          "size": 1184698,
+          "sha256": null,
+          "sha1": "d46f69301e704916914be3d7f205f3f453faf6da",
+          "md5": "580fba259ab35af06e7fd918c557da89",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948N_KOR_17_Opensource_dts.zip",
+          "size": 1198134,
+          "sha256": null,
+          "sha1": "b24997a1cfd5295cefe29221f1bd0efdc2a1313d",
+          "md5": "4a7f2b4f7d5c198fde4bd858bc759b66",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948Q_JPN_17_Opensource_dts.zip",
+          "size": 1184178,
+          "sha256": null,
+          "sha1": "c4855c7d14bdea9388b3a672b5d84bab589286db",
+          "md5": "3ea7801db28ee5f546e9d53e2b18197f",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948U_S948U1_S948W_NA_17_Opensource_dts.zip",
+          "size": 1660441,
+          "sha256": null,
+          "sha1": "85e1cd962735f1231394852e2e5ca0dbda4592d7",
+          "md5": "e796c8f905af6854b4e766a58d5c46ea",
+          "source": "original"
+        },
+        {
+          "name": "SM-S948Z_JPN_17_Opensource_dts.zip",
+          "size": 1184485,
+          "sha256": null,
+          "sha1": "42878c0c0dac4b836de707aedc382859f8ea649c",
+          "md5": "44a6602b74fc6be8b334ece459056e62",
           "source": "original"
         }
       ]
@@ -1745,7 +1900,13 @@
       ],
       "firmware_versions": [
         "S721NKSSFEZJ1",
-        "S721NKSUFEZJB"
+        "S721NKSSGEZK1",
+        "S721NKSSHEZL1",
+        "S721NKSUFEZJB",
+        "S721QOPS1EZK6",
+        "S721QOPU1EZK4",
+        "SCG30KDS1EZK6",
+        "SCG30KDU1EZJA"
       ],
       "files": [
         {
@@ -1765,11 +1926,27 @@
           "source": "original"
         },
         {
-          "name": "SM-S721N_17_Opensource_S721NKSSFEZJ1_S721NKSUFEZJB.zip",
+          "name": "SM-S721N_17_Opensource_S721NKSSFEZJ1_SCG30KDU1EZJA_S721NKSUFEZJB_S721QOPU1EZK4.zip",
           "size": 1160248,
           "sha256": null,
           "sha1": "edbba92aacd5bfc36823b4a3105d4f0958f9c94e",
           "md5": "b5f732de203f3af573043fa38e8f7576",
+          "source": "original"
+        },
+        {
+          "name": "SM-S721N_17_Opensource_S721NKSSGEZK1_S721QOPS1EZK6_SCG30KDS1EZK6.zip",
+          "size": 1305020,
+          "sha256": null,
+          "sha1": "58457ccc63fa2f1edb3599d8d4c2ffe49b19ed52",
+          "md5": "e275c7d15e82679f4caf366e45f54648",
+          "source": "original"
+        },
+        {
+          "name": "SM-S721N_17_Opensource_S721NKSSHEZL1.zip",
+          "size": 1411154,
+          "sha256": null,
+          "sha1": "32e0741d18cad74a800b6ea68ae1a58efb75a7b9",
+          "md5": "8017de2979e46263eb0609bd2297340c",
           "source": "original"
         },
         {
@@ -2484,7 +2661,11 @@
       "models": [
         "SM-A266M"
       ],
-      "firmware_versions": [],
+      "firmware_versions": [
+        "A266MUBSDDZK1",
+        "A266MUBSDDZK2",
+        "A266MUBSEDZL2"
+      ],
       "files": [
         {
           "name": "SM-A266M_LA_17_Opensource.zip",
@@ -2492,6 +2673,22 @@
           "sha256": null,
           "sha1": "aa7c16f35d4abb4925fd9b167e54cbe57a6210fe",
           "md5": "9376954ca91853b476c74563e04c9b8a",
+          "source": "original"
+        },
+        {
+          "name": "SM-A266M_LA_17_Opensource_A266MUBSDDZK1_A266MUBSDDZK2.zip",
+          "size": 174115,
+          "sha256": null,
+          "sha1": "4c52b3f9d33575c1469d6e2c8c9a50acc4cc08b8",
+          "md5": "13bc4420077dfc210633b608f94fa3bc",
+          "source": "original"
+        },
+        {
+          "name": "SM-A266M_LA_17_Opensource_A266MUBSEDZL2.zip",
+          "size": 330466,
+          "sha256": null,
+          "sha1": "4c13d5daeae9378e3b1fb718b1c325f259c6ee12",
+          "md5": "e7127fe30c2dfbf6e8b8cd55f106af68",
           "source": "original"
         }
       ]
@@ -2690,9 +2887,21 @@
       ],
       "firmware_versions": [
         "S7210ZHSEEZJ1",
+        "S7210ZHSFEZK1",
+        "S7210ZHUEEZJ6",
         "S721BXXSFEZJ1",
+        "S721BXXSGEZK1",
+        "S721BXXSHEZL2",
+        "S721BXXUFEZJ6",
         "S721U1UESEEZJ1",
-        "S721USQSEEZJ1"
+        "S721U1UESFEZK1",
+        "S721U1UESGEZL4",
+        "S721U1UEUEEZJ6",
+        "S721USQSEEZJ1",
+        "S721USQSFEZK1",
+        "S721USQSGEZL4",
+        "S721USQUEEZJ6",
+        "S721WVLUEEZK1"
       ],
       "files": [
         {
@@ -2712,11 +2921,27 @@
           "source": "original"
         },
         {
-          "name": "SM-S721B_17_Opensource_S721BXXSFEZJ1_S7210ZHSEEZJ1_S721U1UESEEZJ1_S721USQSEEZJ1.zip",
+          "name": "SM-S721B_17_Opensource_S721BXXSFEZJ1_S7210ZHSEEZJ1_S721U1UESEEZJ1_S721USQSEEZJ1_S7210ZHUEEZJ6_S721BXXUFEZJ6_S721U1UEUEEZJ6_S721USQUEEZJ6.zip",
           "size": 1160262,
           "sha256": null,
           "sha1": "4a618c8c46a769fe9abdcbc351c07a4c1e021276",
           "md5": "b9643fd82a0767cbe69f24f2b7a2eb4a",
+          "source": "original"
+        },
+        {
+          "name": "SM-S721B_17_Opensource_S721BXXSGEZK1_S7210ZHSFEZK1_S721U1UESFEZK1_S721USQSFEZK1.zip",
+          "size": 1305061,
+          "sha256": null,
+          "sha1": "d278650f9c852cc4717d563a3a95a85e500de768",
+          "md5": "48f87bd7c46b850f7a119c11d712b8cb",
+          "source": "original"
+        },
+        {
+          "name": "SM-S721B_17_Opensource_S721BXXSHEZL2_S721U1UESGEZL4_S721USQSGEZL4.zip",
+          "size": 1411225,
+          "sha256": null,
+          "sha1": "234ca00a67099643465fafa5f10d609762d70b86",
+          "md5": "1425c178675631ec5148e9314d77bfe2",
           "source": "original"
         },
         {
@@ -2725,6 +2950,14 @@
           "sha256": null,
           "sha1": "edca4f4d6317a58e4d4b6e01b44bc1f36e2e18e9",
           "md5": "cfea79faa64d59c3fe5debbe2fa2fabb",
+          "source": "original"
+        },
+        {
+          "name": "SM-S721W_17_Opensource_S721WVLUEEZK1.zip",
+          "size": 1486931,
+          "sha256": null,
+          "sha1": "c972ed58a73e6e111af4b50eecc06355a6d38957",
+          "md5": "436479f5e38739da9bf111b382533eb6",
           "source": "original"
         }
       ]
@@ -41101,10 +41334,12 @@
         "X115XXS9DZB6",
         "X115XXSADZE3",
         "X115XXSADZF2",
+        "X115XXSBDZH3",
         "X117JXS7DYL3",
         "X117JXS8DZA6",
         "X117JXS9DZB6",
-        "X117JXSADZE3"
+        "X117JXSADZE3",
+        "X117JXSBDZH3"
       ],
       "files": [
         {
@@ -41148,7 +41383,7 @@
           "source": "original"
         },
         {
-          "name": "SM-X110_16_Opensource_X110XXSBDZH3.zip",
+          "name": "SM-X110_16_Opensource_X110XXSBDZH3_X115XXSBDZH3_X117JXSBDZH3.zip",
           "size": 578321,
           "sha256": null,
           "sha1": "b3ef74522978e4218d568d1446559253a86b0a0a",

@@ -37,6 +37,8 @@ ARCHIVE_HINTS = Path(__file__).resolve().parents[1] / 'data/archive-source-hints
 ARCHIVE_SCAN_SECONDS = 6000
 ARCHIVE_SCAN_WORKERS = 16
 ARCHIVE_ITEM_PAGE_SIZE = 1000
+CHROME_USER_AGENT = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+                     'Chrome/131.0.0.0 Safari/537.36')
 
 
 def firmware_in_name(firmware: str, name: str) -> bool:
@@ -117,7 +119,10 @@ class Client:
         for attempt in range(3):
             try:
                 request = urllib.request.Request(url, headers={
-                    'User-Agent': 'galaxy-watch-bakasu-boot-build source-link-resolver',
+                    'User-Agent': CHROME_USER_AGENT,
+                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                    'Accept-Language': 'en-US,en;q=0.9',
+                    'Referer': 'https://opensource.samsung.com/',
                 })
                 with urllib.request.urlopen(request, timeout=45) as response:
                     data = response.read(limit + 1)
@@ -202,11 +207,38 @@ def discover_rows(client: Client, model: str, firmware: str) -> tuple[list[dict]
     raise ValueError(detail)
 
 
-def archive_hint_items(model: str) -> list[str]:
+def archive_hint_records() -> list[dict]:
     """Hints locate known items; live metadata must still match the build."""
     data = json.loads(ARCHIVE_HINTS.read_text(encoding='utf-8'))
-    return list(dict.fromkeys(normalize_item(entry['archive_item']) for entry in data['items']
-                              if model in entry['models']))
+    return data['items']
+
+
+def archive_hint_items(model: str, firmware: str | None = None) -> list[str]:
+    """Return known archive IDs, optionally restricted to official version aliases."""
+    items = []
+    for entry in archive_hint_records():
+        if model not in entry['models']:
+            continue
+        versions = entry.get('firmware_versions', [])
+        if firmware is not None and versions and firmware not in versions:
+            continue
+        items.append(normalize_item(entry['archive_item']))
+    return list(dict.fromkeys(items))
+
+
+def archive_hint_row(item: str, firmware: str) -> dict | None:
+    """Represent an official shared-version hint as a Samsung result row."""
+    normalized = normalize_item(item)
+    for entry in archive_hint_records():
+        if normalize_item(entry['archive_item']) != normalized:
+            continue
+        versions = entry.get('firmware_versions', [])
+        if firmware not in versions:
+            return None
+        return {'upload_id': normalized.rsplit('-', 1)[-1],
+                'models': entry.get('models', []), 'versions': versions,
+                'filenames': [], 'search_url': entry.get('official_source', entry.get('source', ''))}
+    return None
 
 
 def cached_archive_items(model: str, firmware: str) -> tuple[list[str], dict]:
@@ -220,7 +252,10 @@ def cached_archive_items(model: str, firmware: str) -> tuple[list[str], dict]:
         if (firmware in entry['firmware_versions']
                 and (model in entry['models'] or firmware.startswith(model[3:]))):
             matches.append(entry['archive_item'])
-    return matches, index
+    indexed_items = {entry['archive_item'] for entry in index['items']}
+    matches.extend(item for item in archive_hint_items(model, firmware)
+                   if item in indexed_items)
+    return list(dict.fromkeys(matches)), index
 
 
 def discover_archive_items(client: Client, firmware: str, report: dict,
@@ -480,15 +515,18 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
                 cached_candidates, cached_errors = [], []
                 for item_id in cached_items:
                     try:
+                        row = archive_hint_row(item_id, firmware)
                         cached_candidates.append(select_packages(
-                            model, firmware, cached_metadata[item_id], None,
+                            model, firmware, cached_metadata[item_id], row,
                             lambda f: inspect_overlay(item_id, f)))
                     except (KeyError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
                         cached_errors.append({'archive_item': item_id, 'error': str(error)})
                 if len(cached_candidates) == 1 and not cached_errors:
+                    shared_alias = archive_hint_row(cached_items[0], firmware) is not None
                     report['discovery'] = {'method': 'local_archive_index',
                                            'index_generated_at': index['generated_at'],
-                                           'index_item_count': index['item_count']}
+                                           'index_item_count': index['item_count'],
+                                           'shared_source_alias': shared_alias}
                     return cached_candidates[0]
                 cache_error = ('Local index candidates did not resolve uniquely.' if not cached_errors else
                                'Local index candidate validation failed: ' + '; '.join(e['error'] for e in cached_errors))
@@ -516,19 +554,24 @@ def _discover_target(client: Client, model: str, firmware: str, item: str, repor
                                    'cache_error': cache_error,
                                    'hint_items': archive_hint_items(model), 'hint_errors': []}
             print('Samsung model/firmware lookup failed; searching Archive.org automatically.', flush=True)
-            checked, items = set(), []
+            checked, items, hint_rows = set(), [], {}
             for item_id in report['discovery']['hint_items']:
                 try:
                     metadata = client.metadata(item_id)
                     metadata_cache[item_id] = metadata
                     checked.add(item_id)
-                    if any(firmware_in_name(firmware, f['name']) for f in original_zip_files(metadata)):
+                    row = archive_hint_row(item_id, firmware)
+                    if row or any(firmware_in_name(firmware, f['name']) for f in original_zip_files(metadata)):
                         items.append(item_id)
+                        if row:
+                            hint_rows[item_id] = row
                 except (ValueError, RuntimeError, OSError) as hint_error:
                     report['discovery']['hint_errors'].append({'archive_item': item_id, 'error': str(hint_error)})
             if not items or report['discovery']['hint_errors']:
                 items += discover_archive_items(client, firmware, report, checked)
-            rows = [None] * len(items)
+            rows = [hint_rows.get(item_id) for item_id in items]
+            if any(row is not None for row in rows):
+                report['discovery']['shared_source_alias'] = True
     candidates, errors = [], []
     for item_id, row in zip(items, rows):
         try:
@@ -916,7 +959,8 @@ class DependencyResolver:
                                   for ref in device['dependency_evidence']['base_versions'])
         present = {p['role'] for p in stack}
         missing_roles = ['base'] if 'base' not in present else []
-        if not roots and any(p['role'] == 'device' for p in self.seed['packages']):
+        if (not roots and any(p['role'] == 'device' for p in self.seed['packages'])
+                and not self.report.get('discovery', {}).get('shared_source_alias')):
             covered = any(firmware_in_name(self.firmware, p['name']) or self.firmware in
                           (p.get('dependency_evidence') or {}).get('provided_versions', [])
                           for p in stack if p['role'] != 'base')
@@ -1014,6 +1058,8 @@ def summary(report: dict) -> str:
         discovery = report['discovery']
         if discovery.get('method') == 'local_archive_index':
             lines += [f"Discovery used the repository Archive.org index first (generated {markdown(discovery['index_generated_at'])}).", '']
+            if discovery.get('shared_source_alias'):
+                lines += ['Samsung official shared-source mapping matched this firmware; the selected ZIP filenames do not need to repeat the target build token.', '']
         elif discovery.get('method') == 'archive_fallback':
             lines += ['Samsung search was unavailable; the match was resolved using Archive.org file lists and package READMEs.', '']
         for row in discovery.get('rows', []):

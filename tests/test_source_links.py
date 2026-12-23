@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from find_source_links import (Client, SamsungSearchParser, cached_archive_items, discover_archive_items, discover_rows, main, normalize_item,
+from find_source_links import (Client, SamsungSearchParser, archive_hint_row, cached_archive_items, discover_archive_items, discover_rows, main, normalize_item,
                                read_dependencies, resolve, select_packages, summary,
                                validate_inputs)
 
@@ -62,6 +62,32 @@ class SourceLinkTests(unittest.TestCase):
             items, loaded = cached_archive_items('SM-L315F', 'L315FXXS3BZF4')
         self.assertEqual(items, ['samsung-opensource-14120'])
         self.assertEqual(loaded['generated_at'], index['generated_at'])
+
+    def test_official_shared_version_alias_matches_archive_without_filename_token(self):
+        index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
+                 'item_count': 1, 'items': [{'archive_item': 'samsung-opensource-14120',
+                 'models': ['SM-L315F'], 'firmware_versions': ['L315FXXS3BZF4'],
+                 'files': [{'name': BASE, 'size': 1}, {'name': DEVICE, 'size': 1}]}]}
+        with patch('find_source_links.read_index', return_value=index):
+            items, _ = cached_archive_items('SM-L315F', 'L315FXXU3BZC2')
+        self.assertEqual(items, ['samsung-opensource-14120'])
+        row = archive_hint_row('samsung-opensource-14120', 'L315FXXU3BZC2')
+        self.assertIsNotNone(row)
+        self.assertIn('L315FXXU3BZC2', row['versions'])
+
+    def test_official_shared_version_alias_resolves_without_update_filename(self):
+        index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',
+                 'item_count': 1, 'items': [{'archive_item': 'samsung-opensource-14120',
+                 'models': ['SM-L315F'], 'firmware_versions': ['L315FXXS3BZF4'],
+                 'files': [{'name': BASE, 'size': 304887199},
+                           {'name': DEVICE, 'size': 495466}]}]}
+        report = {}
+        with patch('find_source_links.read_index', return_value=index), \
+                patch('find_source_links.read_dependencies', side_effect=lambda *args: dependency(args[-1])):
+            result = resolve(Client(), 'SM-L315F', 'L315FXXU3BZC2', '', report)
+        self.assertTrue(result['complete'], result['resolution_errors'])
+        self.assertEqual([p['name'] for p in result['packages']], [BASE, DEVICE])
+        self.assertTrue(report['discovery']['shared_source_alias'])
 
     def test_cached_archive_index_invalidates_when_firmware_is_absent(self):
         index = {'schema_version': 2, 'generated_at': '2026-01-01T00:00:00+00:00',

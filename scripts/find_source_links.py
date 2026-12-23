@@ -34,7 +34,7 @@ ARCHIVE = 'https://archive.org'
 MAX_OVERLAY_SIZE = 16 << 20
 MODEL_RE = re.compile(r'SM-[A-Z0-9]{3,16}')
 ARCHIVE_HINTS = Path(__file__).resolve().parents[1] / 'data/archive-source-hints.json'
-ARCHIVE_SCAN_SECONDS = 600
+ARCHIVE_SCAN_SECONDS = 6000
 ARCHIVE_SCAN_WORKERS = 16
 ARCHIVE_ITEM_PAGE_SIZE = 1000
 

@@ -170,10 +170,10 @@ def make_baseline(vendor_boot: Path, output: Path) -> dict:
               'module_count': len(rows), 'signed_module_count': sum(row['signed'] for row in rows),
               'kernel_release': rows[0]['vermagic'].split(' ', 1)[0] if rows else '',
               'modules': rows,
-              'scope': '176 modules extracted from the audited SM-R940 vendor_boot ramdisk; '
+              'scope': '181 modules extracted from the audited SM-R9450 vendor_boot ramdisk; '
                        'vendor_dlkm/system_dlkm and live module loading are outside this baseline.'}
-    if result['module_count'] != 176:
-        raise ValueError(f'Expected 176 audited vendor-ramdisk modules, found {result["module_count"]}')
+    if result['module_count'] != 181:
+        raise ValueError(f'Expected 181 audited vendor-ramdisk modules, found {result["module_count"]}')
     write_json(output, result)
     return result
 
@@ -229,7 +229,7 @@ def verify(baseline_path: Path, symvers_path: Path, release: str, module_protect
               'unresolved_symbols': sum(len(row['unresolved_symbols']) for row in rows),
               'vermagic_mismatches': sum(not row['stock_vermagic'].startswith(release + ' ') for row in rows),
               'passed': not errors, 'modules': rows, 'errors': errors,
-              'scope': 'Static comparison of all 176 audited vendor-ramdisk modules against the rebuilt modules and Module.symvers. '
+              'scope': 'Static comparison of all 181 audited vendor-ramdisk modules against the rebuilt modules and Module.symvers. '
                        'It does not prove live loading, Samsung AVB acceptance, or device boot.'}
     write_json(report_path, result)
     if errors:

@@ -10,7 +10,7 @@ from common import download
 from archive_utils import safe_extract
 
 DEFAULT_REPOSITORY = 'https://github.com/Baka-SU/BakaSU.git'
-OVERRIDES = {
+OVERRIDES = {    'KSU_DEBUG': 'y',
     'KSU': 'y', 'KSU_TRACEPOINT_HOOK': 'y', 'KSU_MULTI_MANAGER_SUPPORT': 'y',
     'KSU_MANUAL_HOOK': 'n', 'KSU_SUSFS': 'n',
     'UH': 'n', 'RKP': 'n', 'KDP': 'n', 'KDP_CRED': 'n',
